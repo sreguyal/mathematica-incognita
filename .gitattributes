@@ -1,0 +1,3 @@
+# The manifest records byte-for-byte hashes of the analysis inputs.
+data/** -text
+src/equational/experiments_diversity/prompts/llm-judge-usefulness.md text eol=lf

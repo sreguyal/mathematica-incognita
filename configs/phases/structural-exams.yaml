@@ -1,0 +1,26 @@
+questions:
+  per_subject: 8
+  minimum_per_subject: 2
+  max_per_topic: 4
+  max_per_assumption_valuation: 2  # Applies separately to true and false questions.
+  short_candidates: 48  # Random short equations for the equational subject.
+  proof_parents: 12
+  rewrite_states: 12000
+  max_rewrite_steps: 10
+  mutations_per_parent: 4
+  neighbor_targets: 12
+  min_rewrite_steps: 3
+  # Exclude counterexamples at every smaller carrier size by exhaustive finite checks.
+  min_countermodel_size: 3
+  seed: 0
+certification:
+  vampire_timeout_seconds: 3
+  vampire_mode: casc
+  max_carrier_size: 5
+  solver_timeout_ms: 2000
+  proof_steps: 24
+  proof_states: 20000
+  proof_extra_nodes: 16
+  proof_seconds: 0.5
+  lemma_limit: 32
+output_root: ../../output

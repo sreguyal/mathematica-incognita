@@ -1,0 +1,51 @@
+# Each model writes its own independent guides. Each question gets its own request.
+# Exploration and compression use standard requests; only answers use batches.
+answer_mode: batch
+batch_providers:
+  openai/gpt-5.6-sol: openai
+  z-ai/glm-5.3: deepinfra
+  anthropic/claude-sonnet-5: anthropic
+explorers:
+  openai/gpt-5.6-sol:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: openai
+  z-ai/glm-5.3:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: glm
+  anthropic/claude-sonnet-5:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: anthropic
+receivers:
+  openai/gpt-5.6-sol:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: openai
+  z-ai/glm-5.3:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: glm
+  anthropic/claude-sonnet-5:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: anthropic
+protocol:
+  # Fresh exploration notes are compressed before receiver evaluation.
+  compression_tokens: 500
+  # Cap every delivered guide after compression/recovery, preferring complete units.
+  guide_max_tokens: 700
+  # n baseline exams and n independent exploration + guided exams per theory/model.
+  repetitions: 3
+  guide_pairing: own_model
+  plots: true
+  max_attempts: 3
+  seed: 0
+output_root: ../../output

@@ -1,0 +1,44 @@
+# Consequence derivation with the existing three-model study budgets.
+answer_mode: standard
+explorers:
+  openai/gpt-5.6-sol:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: openai
+  z-ai/glm-5.3:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: glm
+  anthropic/claude-sonnet-5:
+    max_tokens: 30000
+    reasoning: medium
+    concurrency: 24
+    family: anthropic
+receivers:
+  openai/gpt-5.6-sol:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: openai
+  z-ai/glm-5.3:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: glm
+  anthropic/claude-sonnet-5:
+    max_tokens: 10000
+    reasoning: medium
+    concurrency: 24
+    family: anthropic
+protocol:
+  exploration_mode: derive
+  compression_tokens: 500
+  guide_max_tokens: 700
+  repetitions: 3
+  guide_pairing: own_model
+  plots: true
+  max_attempts: 3
+  seed: 0
+output_root: ../../output

@@ -1,0 +1,6 @@
+You have a checker tool available, with <<checker_quota>> calls total across two actions:
+- check_entailment: supply one conclusion equation and optional additional assumptions. It returns only proved, refuted_entail, or unresolved. Search is bounded; unresolved never means false and also covers malformed entailment requests.
+- check_countermodel: supply one conclusion equation, one finite operation table, and optional additional assumptions. It checks that this table satisfies all premises and violates the conclusion. It returns only refuted_countermodel if valid, otherwise invalid_countermodel (including malformed submissions).
+Calls beyond the quota return unresolved without running a check.
+Every query includes the given theory axioms. Additional assumptions are at most three universally quantified equations. Each equation must use only lowercase variable names, *, parentheses, and =, with at most four distinct variables and 63 term nodes per side. Expand any derived notation. Tables must be square, on carrier 0..n-1 with n <= <<max_carrier_size>>; table[i][j] is i*j.
+Each request costs one check, including malformed and repeated requests. Call one action at a time; use its feedback to choose your next investigation. You may finish before using the quota.
